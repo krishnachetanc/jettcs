@@ -1,33 +1,7 @@
-with source as (
+{{ config(materialized="table") }}
  
-    select * from {{ source('src', 'orders') }}
- 
-),
- 
-changed as (
- 
-    select
- 
-        -- ids
-        o_orderkey as order_id,
-        o_custkey as customer_id,
-        -- descriptions
-        o_comment as comment,
-        o_clerk as clerk_name,
- 
-        -- numbers
-        o_totalprice as total_price,
- 
-        -- statuses
-        o_orderstatus as status_code,
-        o_orderpriority as priority_code,
-        o_shippriority as ship_priority,
- 
-        -- dates
-        o_orderdate as order_date
- 
-    from source
- 
-)
- 
-select * from changed
+with cte as (select ID as Order_ID, store_id as location_id,customer_id,
+order_total/100  as order_total,
+(tax_paid*100)/subtotal as tax_paid,
+TO_DATE(ordered_at) as Ordered_at from {{ source("src", "orders") }})
+select * from cte  where order_total>0

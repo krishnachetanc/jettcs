@@ -43,3 +43,10 @@ models:
         +materialized: view;
         stg_regions.sql:
           +materialized: table;
+    marts:
+     +materialized: table;
+    stg_assignment:
+      stg_customers.sql:
+        +materialized: view;
+        
+      

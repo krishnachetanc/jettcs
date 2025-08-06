@@ -1,24 +1,26 @@
-version: 2
- 
 models:
-  - name: stg_regions
+  - name: stg_orders
+    description: staging layer for orders data
+ 
     columns:
-      - name: name
-        data_tests:
-          - accepted_values:
-              values: ['AFRICA','AMERICA','ASIA','EUROPE']
-              config:
-                store_failures: true
-  - name: stg_nations
-    columns:
-      - name: nation_id
+      - name: order_id
+        description: this is primary key
         data_tests:
           - unique
           - not_null
-      - name: region_id
+  - name: stg_customers
+    description: staging layer for customers data
+    columns:
+     - name: customer_id
+       description: this is primaryrkey
+       data_tests:
+         - unique
+         - not_null
+  - name: stg_products
+    description: staging layer for products data
+    columns:
+      - name: product_id
+        description: this is primarykey
         data_tests:
-          - relationships:
-              to: ref('stg_regions')
-              field: region_id
-              config:
-                store_failures: true
+          - unique
+          - not_null
